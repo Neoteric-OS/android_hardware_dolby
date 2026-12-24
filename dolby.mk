@@ -21,32 +21,15 @@ AUDIO_FEATURE_ENABLED_DS2_DOLBY_DAP := true
 PRODUCT_PACKAGES += \
     DSPVolumeSynchronizer
 
-# Spatial Audio
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.sensor.dynamic.head_tracker.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml
-
-# Overlays
-PRODUCT_PACKAGES += \
-    DolbyFrameworksResCommon
-
 # Properties
 PRODUCT_ODM_PROPERTIES += \
-    audio.spatializer.pose_predictor_type=2 \
-    audio.spatializer.prediction_duration_ms=50 \
-    persist.vendor.audio.effectimplenter=dolby \
-    persist.vendor.audio.spatializer.enable=false
+    persist.vendor.audio.effectimplenter=dolby
 
 PRODUCT_VENDOR_PROPERTIES += \
-    audio.spatializer.effect.util_clamp_min=300 \
     debug.c2.use_dmabufheaps=1 \
     persist.vendor.audio.dolby.tws_tuning=true \
     persist.vendor.audio.effectimplenter=dolby \
-    persist.vendor.audio.spatializer.speaker_enabled=true \
     persist.vendor.audio_fx.current=dolby \
-    ro.audio.headtracking_enabled=true \
-    ro.audio.spatializer_enabled=true \
-    ro.audio.spatializer_transaural_enabled_default=false \
-    ro.audio.stereo_spatialization_enabled=true \
     ro.vendor.dolby.dax.version=DAX3_3.12.0.8_r1 \
     vendor.audio.c2.preferred=true \
     vendor.audio.dolby.ds2.enabled=false \
@@ -69,7 +52,6 @@ PRODUCT_PACKAGES += \
     LunarisDolby
 
 PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/proprietary/vendor/etc/dolby/dax-default-spatializer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default-spatializer.xml \
     $(DOLBY_PATH)/proprietary/vendor/etc/dolby/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
     $(DOLBY_PATH)/proprietary/vendor/etc/dolby/dax-default_retin.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default_retin.xml \
     $(DOLBY_PATH)/proprietary/vendor/etc/dolby/dax-moto_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-moto_1.xml \
@@ -89,11 +71,9 @@ PRODUCT_PACKAGES += \
     libdlbpreg \
     libdmshal \
     liboem_specific \
-    libspatializerparamstorage \
     libdlbvolaidl \
     libswdapaidl \
     libswgamedapaidl \
-    libswspatializeraidl \
     vendor.dolby.dms-V1-ndk \
     vendor.dolby.hardware.dms@2.0 \
     dms-service.xml \
