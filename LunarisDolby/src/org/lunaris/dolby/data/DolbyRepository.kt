@@ -126,11 +126,19 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     }
 
     fun applySavedState() {
-    checkEffect()
-        val enabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
-        dolbyEffect.dsOn = enabled
-        if (enabled) {
-            restoreSavedProfileIfNeeded()
+        if (isReleased) return
+        repeat(APPLY_ATTEMPTS) {
+            try {
+                checkEffect()
+                val enabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
+                dolbyEffect.dsOn = enabled
+                if (enabled) {
+                    restoreSavedProfileIfNeeded()
+                }
+                return
+            } catch (e: Exception) {
+                DolbyConstants.dlog(TAG, "Failed to apply saved state: ${e.message}")
+            }
         }
     }
 
@@ -948,6 +956,7 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     companion object {
         private const val TAG = "DolbyRepository"
         private const val EFFECT_PRIORITY = 100
+        private const val APPLY_ATTEMPTS = 2
 
         private val OUTPUT_DEVICE_PRIORITY = listOf(
             AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
